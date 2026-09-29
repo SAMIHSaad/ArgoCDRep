@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-deployment
+
+spec:
+  selector:
+    matchLabeles:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+      - name: product-container
+        image: product-service:latest
+        ports:
+            - containerPort: 7001
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
