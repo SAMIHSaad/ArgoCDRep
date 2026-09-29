@@ -6,5 +6,5 @@ spec:
   selector:
     app: order-service
   ports:
-  - port: 7001
-    targetPort: 7001
+  - port: 8082
+    targetPort: web-api

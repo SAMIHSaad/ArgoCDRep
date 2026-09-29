@@ -15,7 +15,8 @@ spec:
         - name: product-container
           image: product-service:latest
           ports:
-            - containerPort: 7002
+            - containerPort: 8081
+              name: web-api
           resources:
             requests:
               cpu: 100m

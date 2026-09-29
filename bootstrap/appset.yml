@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: backend-microservices
+  namespace: argocd
+spec:
+  generators:
+    - list: 
+       elements:
+        - service: order-service
+          env: dev
+        - service: order-service
+          env: prod
+        - service: product-service
+          env: dev
+        - service: product-service
+          env: prod
+  template:
+    metadata:
+      name: '{{service}}-{{env}}'
+    spec:
+      project: default
+      spec:
+        source:
+          repoUrl: https://SAMIHSaad@github.com/SAMIHSaad/ArgoCDCodeRep.git
+          path: apps/'{{service}}'/overlays/'{{env}}'
+          revision: HEAD
+        destination:
+          server: 'https://kubernetes.default.svc'
+          namespace: '{{env}}'
+        syncPolicy:
+          automated:
+            prune: true
+            selfHeal: true
+          syncOptions:
+            - CreateNamespace = true
